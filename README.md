@@ -3,6 +3,42 @@ The mission is to enable tenants especially campus students and fast moving work
 It is my happiness to make this mission a success.
 If you are willing you can join me in building this great project.
 
+## Running locally with Docker Compose
+
+Install Docker Engine and the Docker Compose plugin, then run from the project
+directory:
+
+```sh
+docker compose up --build
+```
+
+With rootless Docker, run Docker commands normally. If you use the system-wide
+Docker daemon and your account is not in the `docker` group, prefix commands
+with `sudo` (for example, `sudo docker compose up --build`).
+
+Compose starts PostgreSQL, waits for it to become healthy, applies Django
+migrations, and starts the development server. Open <http://localhost:8000/>.
+Create an admin account in another terminal with:
+
+```sh
+docker compose exec web python manage.py createsuperuser
+```
+
+Useful commands:
+
+```sh
+docker compose logs -f web       # Follow application logs
+docker compose down              # Stop containers; keep the database volume
+```
+
+The project directory is mounted into the app container, so code changes and
+uploaded media are available on the host. PostgreSQL data is stored in the
+`postgres_data` named volume. `docker compose down -v` also removes that volume
+and permanently deletes the database contents.
+
+The supplied Compose configuration is for local development (`DEBUG=True` and
+Django's development server); do not expose it as a production deployment.
+
 ## Resetting database data
 
 Superusers can open the manager dashboard at `/admin/ops/` to review landlords

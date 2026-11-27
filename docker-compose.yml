@@ -54,7 +54,7 @@ services:
       EMAIL_HOST_PASSWORD: ""
 
     volumes:
-      - .:/app
+      - .:/app:Z
 
 volumes:
   postgres_data:
